@@ -11,7 +11,7 @@ export interface Project {
   summary: string;
   order: number;
   status: string;
-  repo: string;
+  repo?: string;
   demo?: string;
   architecture: string[];
   metrics: Metric[];

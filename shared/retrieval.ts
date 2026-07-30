@@ -18,7 +18,7 @@ export interface RetrievalHit extends RetrievalChunk {
 const STOP_WORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'but', 'by', 'can', 'did',
   'do', 'does', 'for', 'from', 'has', 'have', 'he', 'how', 'i', 'in', 'is', 'it',
-  'my', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'was', 'were', 'what',
+  'my', 'next', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'was', 'were', 'what',
   'when', 'where', 'which', 'who', 'why', 'with', 'you', 'your',
 ]);
 

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-10T14:22:12.237Z",
+  "generatedAt": "2026-07-30T06:33:05.868Z",
   "mode": "offline-retrieval",
   "totals": {
-    "inScope": 12,
+    "inScope": 14,
     "outOfScope": 6
   },
   "metrics": {

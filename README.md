@@ -2,7 +2,7 @@
 
 [![CI and deploy](https://github.com/alexkorol/alexkorol.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/alexkorol/alexkorol.github.io/actions/workflows/ci.yml)
 
-This repository is the code sample behind [alexkorol.github.io](https://alexkorol.github.io). Its primary feature is a cited “Ask my portfolio” RAG system over three project case studies, three engineering notes, and the resume. The model is behind a rate-limited Cloudflare Worker; the static site contains no provider credential and continues in retrieval-only mode when the model is unavailable.
+This repository is the code sample behind [alexkorol.github.io](https://alexkorol.github.io). Its primary feature is a cited “Ask my portfolio” RAG system over four project case studies, three engineering notes, and the resume. The model is behind a rate-limited Cloudflare Worker; the static site contains no provider credential and continues in retrieval-only mode when the model is unavailable.
 
 ## What this proves
 
@@ -91,7 +91,7 @@ The workflow enforces Lighthouse scores of at least 95 for performance, accessib
 
 ## Content pipeline
 
-- `content/projects/*.md`: the only three featured case studies.
+- `content/projects/*.md`: the only featured case studies; un-featured pages live in `content/archive/`.
 - `content/posts/*.md`: engineering notes with code, measurements, and a wrong-turn narrative.
 - `content/resume.md`: the source for the generated resume PDF and resume RAG chunks.
 - `scripts/generate-content.ts`: parses front matter, renders Markdown, chunks the corpus, generates typed modules, RSS, sitemap, resume PDF, and per-post 1200×630 PNG cards.

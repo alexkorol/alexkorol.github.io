@@ -20,7 +20,7 @@ function ProjectCard({ project }: { project: Project }): JSX.Element {
       <dl className="mini-metrics">
         {project.metrics.slice(0, 3).map((metric) => <div key={metric.label}><dt>{metric.value}</dt><dd>{metric.label}</dd></div>)}
       </dl>
-      <div className="card-links"><Link to={`/projects/${project.slug}/`}>Read case study →</Link><a href={project.repo} target="_blank" rel="noreferrer">Source ↗</a></div>
+      <div className="card-links"><Link to={`/projects/${project.slug}/`}>Read case study →</Link>{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer">Source ↗</a> : project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live app ↗</a>}</div>
     </article>
   );
 }
@@ -41,32 +41,32 @@ export function HomePage(): JSX.Element {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Alexei Korol · AI/ML engineer</p>
-          <h1>I build and evaluate LLM-powered systems: agents, RAG, and evals.</h1>
-          <p className="hero-lede">Production-minded AI work with bounded context, observable behavior, explicit failure paths, and measurements that survive the repository click.</p>
+          <p className="eyebrow">Alexei Korol · Applied AI Engineer</p>
+          <h1>I build LLM agents and production AI systems, and measure them.</h1>
+          <p className="hero-lede">A multimodal agent benchmarked at 90% on GAIA Level 1, a web app live in production, and open-source agent tooling. Every claim below links to something you can run or read.</p>
           <div className="hero-actions">
             <a className="button primary" href="#ask">Try the flagship demo</a>
             <a className="button secondary" href="/alexei-korol-resume.pdf">Resume PDF</a>
             <a className="text-link" href="https://github.com/alexkorol" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
           <ul className="proof-strip">
-            <li><strong>83</strong><span>RAG eval questions</span></li>
-            <li><strong>0.952</strong><span>document R@10</span></li>
-            <li><strong>3</strong><span>agent MCP tools</span></li>
+            <li><strong>90%</strong><span>GAIA Level 1 score</span></li>
+            <li><strong>7</strong><span>launch incidents root-caused in a day</span></li>
+            <li><strong>2</strong><span>Azure AI certifications</span></li>
           </ul>
         </div>
         <div className="hero-brief" aria-label="What to inspect first">
           <span>90-second review path</span>
           <ol>
             <li><a href="#ask">Ask the system</a><small>See citations and degraded behavior.</small></li>
-            <li><Link to="/how-it-works/">Inspect the architecture</Link><small>Prompt contract, cost math, eval table.</small></li>
-            <li><Link to="/projects/songcraft-rag/">Open working evidence</Link><small>Code, tests, retrieval results, tradeoffs.</small></li>
+            <li><Link to="/projects/gaia-agent/">Open the GAIA case study</Link><small>90% on Level 1 against a 30% pass bar.</small></li>
+            <li><Link to="/projects/roomeefy/">See production evidence</Link><small>Live app, launch-day incidents, permanent guards.</small></li>
           </ol>
         </div>
       </section>
       <AskPortfolio />
       <section className="section-shell" id="evidence">
-        <div className="section-heading-row"><div><p className="eyebrow">Projects as evidence</p><h2>Three systems. Deep enough to audit.</h2></div><Link to="/projects/">All case studies →</Link></div>
+        <div className="section-heading-row"><div><p className="eyebrow">Projects as evidence</p><h2>Four systems. Deep enough to audit.</h2></div><Link to="/projects/">All case studies →</Link></div>
         <div className="evidence-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
       </section>
       <section className="section-shell split-section">
@@ -82,7 +82,7 @@ export function HomePage(): JSX.Element {
 }
 
 export function ProjectsPage(): JSX.Element {
-  return <section className="page-shell"><header className="page-header"><p className="eyebrow">Case studies</p><h1>Architecture, tradeoffs, measurements, code.</h1><p>Three projects remain. Each has enough public evidence to discuss the hardest decision, the operating failure path, and what the measurements do and do not prove.</p></header><div className="evidence-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></section>;
+  return <section className="page-shell"><header className="page-header"><p className="eyebrow">Case studies</p><h1>Architecture, tradeoffs, measurements, code.</h1><p>Four projects: an agent benchmarked on GAIA, a web app live in production, agent context tooling, and a WebGL2 rendering engine. Each has enough public evidence to discuss the hardest decision and the failure paths.</p></header><div className="evidence-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div></section>;
 }
 
 export function ProjectPage(): JSX.Element {
@@ -92,13 +92,13 @@ export function ProjectPage(): JSX.Element {
   return (
     <article className="page-shell case-study">
       <header className="case-header">
-        <div><p className="eyebrow">{project.kicker}</p><h1>{project.title}</h1><p>{project.summary}</p><div className="hero-actions"><a className="button primary" href={project.repo} target="_blank" rel="noreferrer">Working code ↗</a>{project.demo && <a className="button secondary" href={project.demo}>Live demo ↗</a>}</div></div>
+        <div><p className="eyebrow">{project.kicker}</p><h1>{project.title}</h1><p>{project.summary}</p><div className="hero-actions">{project.repo && <a className="button primary" href={project.repo} target="_blank" rel="noreferrer">Working code ↗</a>}{project.demo && <a className={`button ${project.repo ? 'secondary' : 'primary'}`} href={project.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}</div></div>
         <aside><span>Evidence status</span><strong>{project.status}</strong><small>Claims reviewed {project.evidenceUpdated}</small><ul className="tag-list">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></aside>
       </header>
       <section className="metric-grid" aria-label="Measured results">{project.metrics.map((metric) => <article key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span><p>{metric.note}</p></article>)}</section>
       <section className="architecture-block"><p className="eyebrow">Architecture</p><h2>System path</h2><ArchitectureFlow steps={project.architecture} /></section>
       <div className="prose" dangerouslySetInnerHTML={{ __html: project.html }} />
-      <footer className="case-footer"><a href={project.repo} target="_blank" rel="noreferrer">Inspect the repository ↗</a><Link to="/projects/">Back to case studies</Link></footer>
+      <footer className="case-footer">{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer">Inspect the repository ↗</a> : project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Open the live app ↗</a>}<Link to="/projects/">Back to case studies</Link></footer>
     </article>
   );
 }

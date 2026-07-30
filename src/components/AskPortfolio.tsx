@@ -1,7 +1,7 @@
 const suggestions = [
+  'What did Alex score on the GAIA benchmark?',
+  'What broke on Roomeefy launch day?',
   'Has Alex built agentic systems?',
-  'How does Alex evaluate RAG?',
-  'What happens when an LLM call fails?',
 ];
 
 export function AskPortfolio(): JSX.Element {

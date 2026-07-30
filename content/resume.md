@@ -1,42 +1,50 @@
 ---
-title: "Alexei Korol: AI/ML Engineer"
-location: "Greater Seattle Area"
-email: "korolalexei@gmail.com"
+title: "Alexei Korol: Applied AI Engineer"
+location: "Seattle, WA"
+email: "alex.korol.ai@gmail.com"
 github: "https://github.com/alexkorol"
 linkedin: "https://www.linkedin.com/in/alexei-korol/"
 ---
 ## Profile
 
-AI/ML engineer building and evaluating LLM-powered systems: retrieval, agent context tools, judge pipelines, local inference, and generative workflows. Focused on measurable behavior, explicit failure modes, and tools that remain inspectable after the demo.
+AI engineer working on LLM agents, evaluation, and RAG. Hugging Face and Azure AI certified. Technical support background. Self-taught, with production systems live today: a multimodal agent benchmarked on GAIA and a deployed web app serving real users. Every project below is public or verifiable, and I can explain every component in it.
 
-## Selected engineering work
+## Selected work
 
-### Repo2GPT: Agent context infrastructure
+### GAIA benchmark agent
 
-Built a Python CLI, FastAPI job service, React control panel, and MCP server that produce language-aware repository maps and token-bounded code artifacts for coding agents. Added persisted jobs, SSE progress, authentication, health checks, and test coverage for the processing and MCP paths.
+Passed the Hugging Face AI Agents course in July 2026 with a deployed multimodal agent scoring 90% (18 of 20) on the GAIA Level 1 final assignment; the course pass bar is 30%. Hybrid smolagents architecture: a CodeAgent with a ToolCallingAgent fallback, web research, revision-aware Wikipedia retrieval through the MediaWiki API, file and spreadsheet and PDF inspection, audio transcription, and video analysis. Development was trace driven: failure analysis on agent traces, question-aware deterministic answer normalization, and a single-question regression harness. Live on Hugging Face Spaces.
 
-### SongCraft RAG: Evaluated retrieval system
+### Roomeefy
 
-Built a 45-document, 2,376-page RAG corpus with local BGE-small embeddings, BM25+dense fusion, cross-encoder reranking, cited answers, cost/latency stats, and an 83-question golden set. The checked-in hybrid-rerank result reaches 0.952 document recall@10 and 0.711 exact-chunk recall@5.
+Student roommate-matching web app, live at app.roomeefy.pl since July 27, 2026. Technical cofounder; all production engineering is mine: Supabase auth, Postgres, and Realtime with a designed polling fallback, Google OAuth, an installable PWA, and merge-to-main CI that runs tests and database migrations before the Vercel deploy. Built the iOS TestFlight lane. Root-caused 7 launch incidents within 24 hours, including a release that shipped a placeholder string as an API key (found by inspecting the served JS bundle) and a Postgres function volatility bug. Both are now blocked by permanent guards: a release validator and a CI regression test.
 
-### Prosody Judge: LLM evaluation pipeline
+### repo2GPT
 
-Built an async eight-rubric LLM-as-a-judge tool with three-run self-consistency, structured outputs, uncertainty flags, checkpoint/resume behavior, and spend limits. The current four-item calibration is explicitly scoped as a smoke test pending human-correlation validation.
+Repository-to-LLM-context tool that flattens a codebase into a file-tree map and consolidated, token-aware artifacts for coding agents. Ships as a CLI, a FastAPI service, a React dashboard, and an MCP server. MIT licensed, tested, 10+ GitHub stars.
+
+### WIZARD orb engine
+
+WebGL2 health and mana orbs for a game UI ("Vessels of Life & Mana"). One fragment shader draws both liquids; six AI-generated art plates provide the vessel art. Ships as a single self-contained HTML file with a live demo.
+
+### Spaced-repetition learning app
+
+A spaced-repetition learning app, React/TypeScript PWA, native iOS build in progress.
 
 ## Experience
 
-### Independent AI/ML Engineer · 2020–present
+### Applied AI Engineer, Independent - Aug 2021 to present
 
-Build context-management, evaluation, fine-tuning, and local-inference pipelines across creative writing, code analysis, and image tooling. Prototype structured multi-model workflows across Claude, GPT, Gemini, and OpenRouter-backed models.
+Started in the VQGAN/CLIP notebook era and progressed to agents, evaluation pipelines, and retrieval systems. Current work is listed above; earlier work includes generative image pipelines, local inference, and fine-tuning experiments.
 
-### Technical Specialist, Interlock Industry · August 2016–present
+### Technical Specialist / Operations, interlock industry - Aug 2016 to present
 
-Install, calibrate, and troubleshoot embedded electronic devices against regulatory standards. Manage field-service work where reliability, documentation, and repeatable process are operational requirements.
+Greater Seattle Area. Install, calibrate, and troubleshoot state-regulated breath-alcohol measurement devices. Field-service work where reliability, documentation, and repeatable process are operational requirements.
 
-## Education and certifications
+## Certifications
 
-Self-directed applied ML study since 2016, including Stanford CS229, fast.ai Practical Deep Learning, and DeepLearning.AI coursework. Microsoft Azure AI Engineer Associate and Azure AI Fundamentals certifications.
+Hugging Face AI Agents Course, Certificate of Excellence, 2026. Microsoft Certified: Azure AI Engineer Associate, renewed 2026, expires June 19, 2027 (Credential ID 976E31E8B391D69C). Microsoft Certified: Azure AI Fundamentals (Credential ID 334CE3CCF750239E).
 
-## Technical range
+## Education
 
-Python, TypeScript, React, FastAPI, MCP, LangChain, ChromaDB, PyTorch, Hugging Face, MLX, llama.cpp, Docker, GitHub Actions, Cloudflare Workers, evaluation design, retrieval systems, observability, LoRA/QLoRA.
+Self-directed AI/ML study, 2016 to present: Stanford CS229, fast.ai Practical Deep Learning, and DeepLearning.AI coursework.

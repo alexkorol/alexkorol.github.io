@@ -1,7 +1,7 @@
 import { posts, projects } from '../generated/content';
 
 const SITE_URL = 'https://alexkorol.github.io';
-const DEFAULT_DESCRIPTION = 'Alexei Korol builds and evaluates LLM-powered systems: agents, RAG, evals, and production AI tooling.';
+const DEFAULT_DESCRIPTION = 'Alexei Korol is an applied AI engineer in Seattle: LLM agents, evaluation, and RAG, with a 90% GAIA Level 1 agent, a production web app, and open-source agent tooling.';
 
 export interface RouteMeta {
   title: string;
@@ -13,14 +13,14 @@ export interface RouteMeta {
 
 export function getRouteMeta(pathname: string): RouteMeta {
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  let title = 'Alexei Korol · AI systems engineer';
+  let title = 'Alexei Korol · Applied AI Engineer';
   let description = DEFAULT_DESCRIPTION;
   let image = '/og.png';
   let type: RouteMeta['type'] = 'website';
 
   if (normalized === '/projects') {
     title = 'AI engineering case studies · Alexei Korol';
-    description = 'Three evidence-based case studies covering agent context tooling, evaluated RAG, and LLM-as-a-judge systems.';
+    description = 'Four evidence-based case studies: a GAIA-benchmarked multimodal agent, a production web app, agent context tooling, and a WebGL2 rendering engine.';
   } else if (normalized.startsWith('/projects/')) {
     const project = projects.find((entry) => entry.slug === normalized.split('/')[2]);
     if (project) {

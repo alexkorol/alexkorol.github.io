@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./dist",
       "numberOfRuns": 1,
-      "url": ["http://localhost/", "http://localhost/how-it-works/", "http://localhost/projects/songcraft-rag/"]
+      "url": ["http://localhost/", "http://localhost/how-it-works/", "http://localhost/projects/gaia-agent/"]
     },
     "assert": {
       "assertions": {
