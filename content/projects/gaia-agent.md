@@ -34,9 +34,9 @@ The agent is a hybrid built on smolagents. A CodeAgent runs first: it writes and
 
 The tool set covers the benchmark's modalities: web research, revision-aware Wikipedia retrieval through the MediaWiki API (several GAIA questions depend on what an article said at a specific point in time, not what it says now), file and spreadsheet and PDF inspection, audio transcription, and video analysis.
 
-## Trace-driven failure analysis
+## Trace-driven failure analysis: 75% to 90%
 
-Progress came from reading traces, not tweaking prompts blind. Each failed question was rerun in a single-question regression harness, its trace inspected for where the run went wrong, and the fix verified against that question without re-running the whole set.
+The first full evaluation scored 75%. Progress from there came from reading traces, not tweaking prompts blind: run traces separated reasoning failures from system failures, and each failed question was rerun in a single-question regression harness, its trace inspected for where the run went wrong, and the fix verified against that exact question without re-running the whole set. The tool-calling fallback, deterministic answer normalization, and better stop rules raised the same agent to 90%.
 
 The largest source of avoidable loss was formatting, not reasoning: right answers rejected because the string did not match the grader. The fix is question-aware deterministic answer normalization, code that inspects what shape the question demands (a number, a comma-separated list, a name) and normalizes the model's answer to it. Correctness that depends on formatting is handled by code, not left to the model.
 

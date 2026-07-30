@@ -19,7 +19,6 @@ node_modules
 /worker/src/corpus.json
 /worker/.wrangler
 /public/og/posts
-/public/alexei-korol-resume.pdf
 /public/rss.xml
 /public/sitemap.xml
 

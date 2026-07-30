@@ -3,7 +3,6 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import sharp from 'sharp';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { hashedEmbedding } from '../shared/retrieval';
 import type { CorpusChunk, EvalResults, Post, Project } from '../src/types';
 
@@ -105,53 +104,6 @@ async function generatePostOg(post: Post): Promise<void> {
   await sharp(Buffer.from(svg)).png().toFile(output);
 }
 
-async function generateResumePdf(rawMarkdown: string): Promise<void> {
-  const parsed = matter(rawMarkdown);
-  const pdf = await PDFDocument.create();
-  const regular = await pdf.embedFont(StandardFonts.Helvetica);
-  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const width = 612;
-  const height = 792;
-  const margin = 52;
-  let page = pdf.addPage([width, height]);
-  let y = height - margin;
-
-  const safe = (value: string) => value.replace(/[\u2013\u2014]/g, '-').replace(/→/g, 'to').replace(/[^ -~]/g, '');
-  const drawWrapped = (value: string, size: number, font: typeof regular, color = rgb(0.12, 0.15, 0.17), gap = size * 1.35) => {
-    const words = safe(value).split(/\s+/);
-    let line = '';
-    const lines: string[] = [];
-    for (const word of words) {
-      const candidate = `${line} ${word}`.trim();
-      if (font.widthOfTextAtSize(candidate, size) > width - margin * 2 && line) {
-        lines.push(line);
-        line = word;
-      } else line = candidate;
-    }
-    if (line) lines.push(line);
-    for (const outputLine of lines) {
-      if (y < margin + gap) {
-        page = pdf.addPage([width, height]);
-        y = height - margin;
-      }
-      page.drawText(outputLine, { x: margin, y, size, font, color });
-      y -= gap;
-    }
-  };
-
-  drawWrapped(String(parsed.data.title), 22, bold, rgb(0.05, 0.24, 0.2), 28);
-  drawWrapped(`${parsed.data.location} | ${parsed.data.email} | github.com/alexkorol`, 9.5, regular, rgb(0.25, 0.3, 0.32), 14);
-  y -= 8;
-  for (const rawLine of parsed.content.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line) { y -= 5; continue; }
-    if (line.startsWith('## ')) { y -= 7; drawWrapped(line.slice(3), 14, bold, rgb(0.05, 0.24, 0.2), 19); }
-    else if (line.startsWith('### ')) { y -= 3; drawWrapped(line.slice(4), 11.5, bold, rgb(0.1, 0.12, 0.14), 16); }
-    else drawWrapped(line, 9.5, regular, rgb(0.16, 0.19, 0.21), 13.5);
-  }
-  await fs.writeFile(path.join(root, 'public', 'alexei-korol-resume.pdf'), await pdf.save());
-}
-
 async function main(): Promise<void> {
   const projects = await readCollection<Project>('content/projects', (slug, data, markdown, html) => ({
     slug, title: data.title, kicker: data.kicker, summary: data.summary, order: Number(data.order),
@@ -205,8 +157,9 @@ async function main(): Promise<void> {
   await fs.mkdir(path.join(root, 'worker', 'src'), { recursive: true });
   await fs.writeFile(path.join(root, 'worker', 'src', 'corpus.json'), JSON.stringify(corpus, null, 2));
 
+  // The served resume PDF is the curated LaTeX build committed at
+  // public/alexei-korol-resume.pdf (source: career_dev pipeline/resumes/).
   await Promise.all(posts.map(generatePostOg));
-  await generateResumePdf(resumeRaw);
 
   const rssItems = posts.map((post) => `<item><title>${escapeXml(post.title)}</title><link>${siteUrl}/lab-notes/${post.slug}/</link><guid>${siteUrl}/lab-notes/${post.slug}/</guid><pubDate>${new Date(`${post.date}T12:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(post.summary)}</description></item>`).join('');
   const rss = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Alexei Korol: AI engineering notes</title><link>${siteUrl}/lab-notes/</link><description>Measured notes on RAG, agents, evaluation, and production LLM systems.</description><language>en-us</language>${rssItems}</channel></rss>`;
