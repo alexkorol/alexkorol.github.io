@@ -1,1 +1,498 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><title>React App</title><script defer="defer" src="/static/js/main.b32ec47e.js"></script><link href="/static/css/main.d8b9829b.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexei Korol · Applied AI Engineer</title>
+<meta name="description" content="Alexei Korol, Applied AI Engineer in Seattle. I build AI workflows for businesses and show where they break. Seed Vault, pen-plotter drawings, the Roomeefy app, a Bronze Age action RPG and workflow automation, one room each.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alexei Korol",
+  "alternateName": "Alex Korol",
+  "jobTitle": "Applied AI Engineer",
+  "description": "I build AI workflows for businesses and show where they break.",
+  "url": "https://alexkorol.github.io/",
+  "email": "mailto:alex.korol.ai@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US" },
+  "sameAs": [
+    "https://www.linkedin.com/in/alexei-korol/",
+    "https://github.com/alexkorol",
+    "https://x.com/GainsdalfGwei"
+  ],
+  "knowsAbout": ["LLM agents", "agent evaluation", "workflow automation", "tool calling", "Python"]
+}
+</script>
+<style>
+:root {
+  --bar: 42px;
+  --f: Futura, "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+  --lime: #e2f388;
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y proximity; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #000; color: #fff; font: 500 17px/1.5 var(--f); }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 .85em; }
+h1, h2 { font-weight: 700; letter-spacing: -.02em; margin: 0; }
+h2 { font-size: clamp(38px, 5.2vw, 76px); line-height: .98; margin-bottom: 22px; }
+.cols h2 { font-size: clamp(34px, 3.5vw, 54px); line-height: 1; }
+.meta { font-size: 14px; line-height: 1.5; opacity: .72; }
+.go { display: inline-block; font-weight: 700; margin-right: 22px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Room bar */
+.plan { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 10; background: #000; color: #fff; display: flex; align-items: center; gap: 22px; padding: 0 20px; font-size: 13.5px; line-height: 1; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.plan::-webkit-scrollbar { display: none; }
+.plan .me { font-weight: 700; text-decoration: none; margin-right: auto; }
+.plan a { text-decoration: none; padding: 6px 0; }
+.plan a[aria-current="true"] { box-shadow: 0 2px 0 #fff; }
+.plan a:hover { box-shadow: 0 2px 0 #fff; }
+.plan .keys { opacity: .6; }
+
+.room { min-height: 100vh; padding: calc(var(--bar) + 44px) 48px 56px; scroll-snap-align: start; position: relative; }
+
+/* 1. Wall */
+.wall { padding: 0; height: 100vh; min-height: 560px; overflow: clip; background: #000; }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(104px, 7.4vw), 1fr)); padding-top: var(--bar); }
+.covers a { display: block; position: relative; }
+.covers img { width: 100%; }
+.covers a:hover::after, .covers a:focus-visible::after { content: attr(title); position: absolute; inset: auto 0 0 0; background: #000; color: #fff; font-size: 11px; line-height: 1.25; padding: 4px 5px; }
+.covers a:hover, .covers a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; z-index: 1; }
+.id { position: absolute; left: 0; bottom: 0; width: min(600px, 100%); background: #000; padding: 34px 40px 36px 48px; }
+.id h1 { font-size: clamp(44px, 5vw, 68px); line-height: .96; margin-bottom: 10px; }
+.id .role { font-size: 16px; margin-bottom: 20px; }
+.id .lead { font-size: 18px; line-height: 1.42; margin-bottom: 18px; }
+.id .links { font-size: 15px; margin: 0; }
+.id .links a { margin-right: 18px; }
+
+/* 2. Seed Vault */
+.sv { background: #07070a; color: #fff; padding-left: 0; padding-right: 0; }
+.sv .shot { border-top: 1px solid #26262c; border-bottom: 1px solid #26262c; }
+.sv .shot img { width: 100%; }
+.sv .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 48px 48px 0; align-items: start; }
+.sv .cols figure { margin: 0; border: 1px solid #26262c; }
+
+/* 3. Plotter */
+.plot { background: #fafafa; color: #111; }
+.plot img.proof { mix-blend-mode: multiply; }
+.plot .cols { display: grid; grid-template-columns: minmax(240px, 320px) auto auto; gap: 28px; align-items: end; justify-content: start; }
+.plot .cols figure { margin: 0; }
+.plot .cols figure img { height: min(80vh, 860px); width: auto; max-width: none; }
+.plot figcaption, .cap { font-size: 13px; line-height: 1.45; opacity: .7; margin-top: 8px; }
+.plot .one { margin: 64px 0 0; }
+.plot .one img { width: auto; height: min(82vh, 880px); max-width: 100%; }
+.plot .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 56px; }
+.plot .row a { display: block; }
+
+/* 4. Roomeefy */
+.lime { background: var(--lime); color: #101010; }
+.lime .cols { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 48px; align-items: center; min-height: calc(100vh - var(--bar) - 100px); }
+.lime .screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.lime .screens img { width: 100%; border-radius: 22px; box-shadow: 0 0 0 1px rgba(16,16,16,.18); }
+
+/* 5. Game */
+.game { background: #0d0c0a; color: #efe9dc; }
+.game .cols { display: grid; grid-template-columns: minmax(250px, 330px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.game figure { margin: 0; }
+.game #big { width: 100%; }
+.film { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+.film a { display: block; opacity: .55; outline: 2px solid transparent; outline-offset: -2px; }
+.film a:hover, .film a.on { opacity: 1; }
+.film a.on { outline-color: #efe9dc; }
+
+/* 6. Automation */
+.auto { background: #ecebe6; color: #131313; }
+.auto h2 { max-width: 14em; }
+.auto .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 36px; }
+.auto ul { margin: 0 0 1em; padding-left: 1.1em; }
+.passes { list-style: none; margin: 0; padding: 0; border-top: 1px solid #131313; font-size: 14px; line-height: 1.35; }
+.passes li { display: grid; grid-template-columns: 30px 1fr 40px; gap: 6px; padding: 6px 0 5px; border-bottom: 1px solid #c8c7bf; }
+.passes span { opacity: .6; }
+.passes b { text-align: right; font-weight: 700; }
+
+/* 7. Contact */
+.contact { background: #000; color: #fff; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.contact .mail { font-size: clamp(26px, 4.6vw, 68px); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; display: inline-block; margin: 6px 0 28px; overflow-wrap: anywhere; }
+.contact .links a { margin-right: 22px; }
+.foot { font-size: 13px; opacity: .6; margin-top: 56px; }
+
+@media (max-width: 980px) {
+  .room { padding: calc(var(--bar) + 30px) 20px 44px; }
+  .wall { padding: 0; }
+  .sv { padding-left: 0; padding-right: 0; }
+  .id { padding: 24px 20px 26px; }
+  .id .lead { font-size: 16.5px; }
+  .sv .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 20px 0; }
+  .plot .cols { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .plot .cols figure img { height: auto; width: 100%; max-width: 100%; }
+  .plot .one { margin-top: 40px; }
+  .plot .one img { height: auto; width: 100%; }
+  .plot .row { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .lime .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; min-height: 0; }
+  .lime .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .film { grid-template-columns: repeat(6, 1fr); }
+  .auto .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .plan .keys { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="plan" aria-label="Rooms">
+  <a class="me" href="#start">Alexei Korol</a>
+  <a href="#seed-vault">Seed Vault</a>
+  <a href="#plotter">Plotter</a>
+  <a href="#roomeefy">Roomeefy</a>
+  <a href="#arpg">ARPG</a>
+  <a href="#automation">Automation</a>
+  <a href="#contact">Contact</a>
+  <span class="keys">← → change rooms</span>
+</nav>
+
+<main>
+
+<section class="room wall" id="start">
+  <div class="covers" aria-label="Covers of styles in Seed Vault. Each one opens that style in the live catalog.">
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3881277913" data-code="3881277913" title="Thick painted outlines · purple · 3881277913"><img src="assets/sv/thumbs/3881277913.webp" alt="Thick painted outlines · purple" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2034715544" data-code="2034715544" title="Glowing pink and blue gradients · 2034715544"><img src="assets/sv/thumbs/2034715544.webp" alt="Glowing pink and blue gradients" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3051290916" data-code="3051290916" title="Blue washes on pale cream · 3051290916"><img src="assets/sv/thumbs/3051290916.webp" alt="Blue washes on pale cream" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3953176383" data-code="3953176383" title="Glowing orange and magenta lines · 3953176383"><img src="assets/sv/thumbs/3953176383.webp" alt="Glowing orange and magenta lines" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3637223952" data-code="3637223952" title="Fine surface grain with warm and cool contrasts · 3637223952"><img src="assets/sv/thumbs/3637223952.webp" alt="Fine surface grain with warm and cool contrasts" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3307362270" data-code="3307362270" title="Matte 3D render look · slate blue · 3307362270"><img src="assets/sv/thumbs/3307362270.webp" alt="Matte 3D render look · slate blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3681919126" data-code="3681919126" title="Smooth gradients · hot pink · 3681919126"><img src="assets/sv/thumbs/3681919126.webp" alt="Smooth gradients · hot pink" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2487787990" data-code="2487787990" title="High-chroma pop risograph print on dark ground · 2487787990"><img src="assets/sv/thumbs/2487787990.webp" alt="High-chroma pop risograph print on dark ground" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1279770295" data-code="1279770295" title="Deep teal with glowing cyan-orange · 1279770295"><img src="assets/sv/thumbs/1279770295.webp" alt="Deep teal with glowing cyan-orange" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2867198937" data-code="2867198937" title="Neon cyan &amp; magenta analog film photography with brooding atmosphere · 2867198937"><img src="assets/sv/thumbs/2867198937.webp" alt="Neon cyan &amp; magenta analog film photography with brooding atmosphere" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4034966121" data-code="4034966121" title="Midnight indigo layered papercut with brooding atmosphere · 4034966121"><img src="assets/sv/thumbs/4034966121.webp" alt="Midnight indigo layered papercut with brooding atmosphere" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1499304989" data-code="1499304989" title="Burnt-orange silhouettes · 1499304989"><img src="assets/sv/thumbs/1499304989.webp" alt="Burnt-orange silhouettes" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2372758445" data-code="2372758445" title="Flat vector shapes · cream · 2372758445"><img src="assets/sv/thumbs/2372758445.webp" alt="Flat vector shapes · cream" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=366633088" data-code="366633088" title="Vivid pink and aqua graphic patterns · 366633088"><img src="assets/sv/thumbs/366633088.webp" alt="Vivid pink and aqua graphic patterns" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1596675120" data-code="1596675120" title="Ornate metallic-looking gold relief · 1596675120"><img src="assets/sv/thumbs/1596675120.webp" alt="Ornate metallic-looking gold relief" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=333693668" data-code="333693668" title="Glass Anatomy · 333693668"><img src="assets/sv/thumbs/333693668.webp" alt="Glass Anatomy" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3180809478" data-code="3180809478" title="Luminous pink-purple gradients on black · 3180809478"><img src="assets/sv/thumbs/3180809478.webp" alt="Luminous pink-purple gradients on black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2038319102" data-code="2038319102" title="Watercolor-like color · bright blue · 2038319102"><img src="assets/sv/thumbs/2038319102.webp" alt="Watercolor-like color · bright blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1895689731" data-code="1895689731" title="Neon cyan &amp; magenta luminous concept art on dark ground · 1895689731"><img src="assets/sv/thumbs/1895689731.webp" alt="Neon cyan &amp; magenta luminous concept art on dark ground" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=602720542" data-code="602720542" title="Violet and red collage on gray · 602720542"><img src="assets/sv/thumbs/602720542.webp" alt="Violet and red collage on gray" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=740974811" data-code="740974811" title="Sketchy white lines on black · 740974811"><img src="assets/sv/thumbs/740974811.webp" alt="Sketchy white lines on black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3035321603" data-code="3035321603" title="Rough scratchy brushwork · gray · 3035321603"><img src="assets/sv/thumbs/3035321603.webp" alt="Rough scratchy brushwork · gray" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4238964401" data-code="4238964401" title="Ivory and black figure drawings · 4238964401"><img src="assets/sv/thumbs/4238964401.webp" alt="Ivory and black figure drawings" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1860794289" data-code="1860794289" title="Paint speckle · black · 1860794289"><img src="assets/sv/thumbs/1860794289.webp" alt="Paint speckle · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1666561678" data-code="1666561678" title="Glowing orange and cyan lines · 1666561678"><img src="assets/sv/thumbs/1666561678.webp" alt="Glowing orange and cyan lines" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=495784930" data-code="495784930" title="Iridescent glass · pink · 495784930"><img src="assets/sv/thumbs/495784930.webp" alt="Iridescent glass · pink" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4269278358" data-code="4269278358" title="The Painted Glade · 4269278358"><img src="assets/sv/thumbs/4269278358.webp" alt="The Painted Glade" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3325350673" data-code="3325350673" title="Dotted texture with deep shadows · 3325350673"><img src="assets/sv/thumbs/3325350673.webp" alt="Dotted texture with deep shadows" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4081181389" data-code="4081181389" title="Warm ochre &amp; sepia ink etching with aged paper grain · 4081181389"><img src="assets/sv/thumbs/4081181389.webp" alt="Warm ochre &amp; sepia ink etching with aged paper grain" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=555502409" data-code="555502409" title="Classical oil painting · olive green · 555502409"><img src="assets/sv/thumbs/555502409.webp" alt="Classical oil painting · olive green" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=497128927" data-code="497128927" title="Glowing pink speckles in darkness · 497128927"><img src="assets/sv/thumbs/497128927.webp" alt="Glowing pink speckles in darkness" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3616964216" data-code="3616964216" title="High-chroma pop risograph print on dark ground · 3616964216"><img src="assets/sv/thumbs/3616964216.webp" alt="High-chroma pop risograph print on dark ground" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1387329993" data-code="1387329993" title="Grainy print texture · dark green · 1387329993"><img src="assets/sv/thumbs/1387329993.webp" alt="Grainy print texture · dark green" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3814277210" data-code="3814277210" title="Translucent glassy texture · black · 3814277210"><img src="assets/sv/thumbs/3814277210.webp" alt="Translucent glassy texture · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=548047133" data-code="548047133" title="Ink linework · blue · 548047133"><img src="assets/sv/thumbs/548047133.webp" alt="Ink linework · blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=770086998" data-code="770086998" title="Midnight indigo painterly impasto with brooding atmosphere · 770086998"><img src="assets/sv/thumbs/770086998.webp" alt="Midnight indigo painterly impasto with brooding atmosphere" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=357346094" data-code="357346094" title="Ink linework · white · 357346094"><img src="assets/sv/thumbs/357346094.webp" alt="Ink linework · white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2869178531" data-code="2869178531" title="Knotted forms in blue-black ink · 2869178531"><img src="assets/sv/thumbs/2869178531.webp" alt="Knotted forms in blue-black ink" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1672986193" data-code="1672986193" title="Embroidery · 1672986193"><img src="assets/sv/thumbs/1672986193.webp" alt="Embroidery" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3904274684" data-code="3904274684" title="Midnight indigo analog film photography with brooding atmosphere · 3904274684"><img src="assets/sv/thumbs/3904274684.webp" alt="Midnight indigo analog film photography with brooding atmosphere" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1666824567" data-code="1666824567" title="Monochrome ink etching with aged paper grain · 1666824567"><img src="assets/sv/thumbs/1666824567.webp" alt="Monochrome ink etching with aged paper grain" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=948323435" data-code="948323435" title="Retro illustration in hot red and navy · 948323435"><img src="assets/sv/thumbs/948323435.webp" alt="Retro illustration in hot red and navy" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3542798536" data-code="3542798536" title="Luminous haze · bright green · 3542798536"><img src="assets/sv/thumbs/3542798536.webp" alt="Luminous haze · bright green" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1016374599" data-code="1016374599" title="Muted olive and tan brushwork · 1016374599"><img src="assets/sv/thumbs/1016374599.webp" alt="Muted olive and tan brushwork" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=187917760" data-code="187917760" title="Soft painterly teal and ochre · 187917760"><img src="assets/sv/thumbs/187917760.webp" alt="Soft painterly teal and ochre" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4278086590" data-code="4278086590" title="Dark bronze with pale glow · 4278086590"><img src="assets/sv/thumbs/4278086590.webp" alt="Dark bronze with pale glow" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3791077419" data-code="3791077419" title="Glowing pink-blue streaks on black · 3791077419"><img src="assets/sv/thumbs/3791077419.webp" alt="Glowing pink-blue streaks on black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4081943110" data-code="4081943110" title="Glossy red and cyan curves · 4081943110"><img src="assets/sv/thumbs/4081943110.webp" alt="Glossy red and cyan curves" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2391457246" data-code="2391457246" title="Clear blue with pale forms · 2391457246"><img src="assets/sv/thumbs/2391457246.webp" alt="Clear blue with pale forms" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=570656418" data-code="570656418" title="Muted teal and warm beige · 570656418"><img src="assets/sv/thumbs/570656418.webp" alt="Muted teal and warm beige" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3368125881" data-code="3368125881" title="Dim desaturated brown and gray · 3368125881"><img src="assets/sv/thumbs/3368125881.webp" alt="Dim desaturated brown and gray" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1931256133" data-code="1931256133" title="Greyscale layered over bright geometry · 1931256133"><img src="assets/sv/thumbs/1931256133.webp" alt="Greyscale layered over bright geometry" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2166818384" data-code="2166818384" title="Desaturated sepia camera-like depth · 2166818384"><img src="assets/sv/thumbs/2166818384.webp" alt="Desaturated sepia camera-like depth" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2398057845" data-code="2398057845" title="Warm orange and teal painterly · 2398057845"><img src="assets/sv/thumbs/2398057845.webp" alt="Warm orange and teal painterly" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2073141350" data-code="2073141350" title="Dense cobalt blue intricate detail · 2073141350"><img src="assets/sv/thumbs/2073141350.webp" alt="Dense cobalt blue intricate detail" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3693523377" data-code="3693523377" title="Dark shadows, warm orange, blue · 3693523377"><img src="assets/sv/thumbs/3693523377.webp" alt="Dark shadows, warm orange, blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=965438113" data-code="965438113" title="Warm amber lights in darkness · 965438113"><img src="assets/sv/thumbs/965438113.webp" alt="Warm amber lights in darkness" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=882447536" data-code="882447536" title="Dark crimson with pale cyan · 882447536"><img src="assets/sv/thumbs/882447536.webp" alt="Dark crimson with pale cyan" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2777420607" data-code="2777420607" title="Dense saturated orange and teal · 2777420607"><img src="assets/sv/thumbs/2777420607.webp" alt="Dense saturated orange and teal" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=900140728" data-code="900140728" title="Hot pink, blue, and black · 900140728"><img src="assets/sv/thumbs/900140728.webp" alt="Hot pink, blue, and black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=446526277" data-code="446526277" title="Glossy reflective bronze rounded forms · 446526277"><img src="assets/sv/thumbs/446526277.webp" alt="Glossy reflective bronze rounded forms" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=72580039" data-code="72580039" title="Dark blue-teal and warm amber · 72580039"><img src="assets/sv/thumbs/72580039.webp" alt="Dark blue-teal and warm amber" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=83431590" data-code="83431590" title="Warm peach and sky-blue gradients · 83431590"><img src="assets/sv/thumbs/83431590.webp" alt="Warm peach and sky-blue gradients" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3484701120" data-code="3484701120" title="Muted cream and dark painterly · 3484701120"><img src="assets/sv/thumbs/3484701120.webp" alt="Muted cream and dark painterly" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2531305792" data-code="2531305792" title="Cobalt-blue wash-like silhouettes on white · 2531305792"><img src="assets/sv/thumbs/2531305792.webp" alt="Cobalt-blue wash-like silhouettes on white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3292650613" data-code="3292650613" title="Iridescent lavender and cyan sparkles · 3292650613"><img src="assets/sv/thumbs/3292650613.webp" alt="Iridescent lavender and cyan sparkles" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3490403636" data-code="3490403636" title="Smooth gradient · red · 3490403636"><img src="assets/sv/thumbs/3490403636.webp" alt="Smooth gradient · red" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=872156581" data-code="872156581" title="Ornate gold curves on black · 872156581"><img src="assets/sv/thumbs/872156581.webp" alt="Ornate gold curves on black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2396747388" data-code="2396747388" title="Dramatic dark and pale light · 2396747388"><img src="assets/sv/thumbs/2396747388.webp" alt="Dramatic dark and pale light" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1227974818" data-code="1227974818" title="Stark dark silhouettes on cream · 1227974818"><img src="assets/sv/thumbs/1227974818.webp" alt="Stark dark silhouettes on cream" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=133274536" data-code="133274536" title="Muted olive-tan detailed wash · 133274536"><img src="assets/sv/thumbs/133274536.webp" alt="Muted olive-tan detailed wash" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=385528335" data-code="385528335" title="Dark gray washes on off-white · 385528335"><img src="assets/sv/thumbs/385528335.webp" alt="Dark gray washes on off-white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2912314385" data-code="2912314385" title="Airy pale blue translucent forms · 2912314385"><img src="assets/sv/thumbs/2912314385.webp" alt="Airy pale blue translucent forms" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=999087052" data-code="999087052" title="Neon cyan &amp; magenta luminous concept art with chiaroscuro · 999087052"><img src="assets/sv/thumbs/999087052.webp" alt="Neon cyan &amp; magenta luminous concept art with chiaroscuro" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=813336594" data-code="813336594" title="Iridescent pastel rainbow glow · 813336594"><img src="assets/sv/thumbs/813336594.webp" alt="Iridescent pastel rainbow glow" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2664837973" data-code="2664837973" title="Cyan and red light in shadowy sci-fi spaces · 2664837973"><img src="assets/sv/thumbs/2664837973.webp" alt="Cyan and red light in shadowy sci-fi spaces" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=801667308" data-code="801667308" title="Grainy crayon-like texture · blue · 801667308"><img src="assets/sv/thumbs/801667308.webp" alt="Grainy crayon-like texture · blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4196300022" data-code="4196300022" title="Glowing orange and lavender gradients · 4196300022"><img src="assets/sv/thumbs/4196300022.webp" alt="Glowing orange and lavender gradients" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=788306061" data-code="788306061" title="Painterly · red · 788306061"><img src="assets/sv/thumbs/788306061.webp" alt="Painterly · red" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3625075315" data-code="3625075315" title="Blue rim light on glossy dark shapes · 3625075315"><img src="assets/sv/thumbs/3625075315.webp" alt="Blue rim light on glossy dark shapes" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3883656117" data-code="3883656117" title="Screenprint look · blue · 3883656117"><img src="assets/sv/thumbs/3883656117.webp" alt="Screenprint look · blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2699407841" data-code="2699407841" title="Deep cobalt-blue dark lighting · 2699407841"><img src="assets/sv/thumbs/2699407841.webp" alt="Deep cobalt-blue dark lighting" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2453347383" data-code="2453347383" title="Fine linework · dusty pink · 2453347383"><img src="assets/sv/thumbs/2453347383.webp" alt="Fine linework · dusty pink" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1247001370" data-code="1247001370" title="Pink and blue rounded geometry · 1247001370"><img src="assets/sv/thumbs/1247001370.webp" alt="Pink and blue rounded geometry" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1679394653" data-code="1679394653" title="Fine ink line · white · 1679394653"><img src="assets/sv/thumbs/1679394653.webp" alt="Fine ink line · white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2509576411" data-code="2509576411" title="Near-black with glowing red-green · 2509576411"><img src="assets/sv/thumbs/2509576411.webp" alt="Near-black with glowing red-green" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=193389186" data-code="193389186" title="Halftone-like grain · black · 193389186"><img src="assets/sv/thumbs/193389186.webp" alt="Halftone-like grain · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1931649921" data-code="1931649921" title="Painterly texture · coral red · 1931649921"><img src="assets/sv/thumbs/1931649921.webp" alt="Painterly texture · coral red" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=610798116" data-code="610798116" title="Deep blue with tiny gold flecks · 610798116"><img src="assets/sv/thumbs/610798116.webp" alt="Deep blue with tiny gold flecks" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4135342220" data-code="4135342220" title="Smooth photographic look · black · 4135342220"><img src="assets/sv/thumbs/4135342220.webp" alt="Smooth photographic look · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2753782776" data-code="2753782776" title="Smooth illustrated shading · orange · 2753782776"><img src="assets/sv/thumbs/2753782776.webp" alt="Smooth illustrated shading · orange" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2213339260" data-code="2213339260" title="Detailed illustration · blue · 2213339260"><img src="assets/sv/thumbs/2213339260.webp" alt="Detailed illustration · blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3537832604" data-code="3537832604" title="Glowing red-orange and deep shadows · 3537832604"><img src="assets/sv/thumbs/3537832604.webp" alt="Glowing red-orange and deep shadows" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1741408039" data-code="1741408039" title="Fine linework · white · 1741408039"><img src="assets/sv/thumbs/1741408039.webp" alt="Fine linework · white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2729388875" data-code="2729388875" title="Rainbow Liquid · 2729388875"><img src="assets/sv/thumbs/2729388875.webp" alt="Rainbow Liquid" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4019512645" data-code="4019512645" title="Warm ochre &amp; sepia ink etching with aged paper grain · 4019512645"><img src="assets/sv/thumbs/4019512645.webp" alt="Warm ochre &amp; sepia ink etching with aged paper grain" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1315469097" data-code="1315469097" title="Broken brushwork in blue and green · 1315469097"><img src="assets/sv/thumbs/1315469097.webp" alt="Broken brushwork in blue and green" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3811314136" data-code="3811314136" title="Visible brush-like marks with warm and cool contrasts · 3811314136"><img src="assets/sv/thumbs/3811314136.webp" alt="Visible brush-like marks with warm and cool contrasts" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1999755584" data-code="1999755584" title="Glitch scan streaks · black · 1999755584"><img src="assets/sv/thumbs/1999755584.webp" alt="Glitch scan streaks · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1583167568" data-code="1583167568" title="Textured paint · yellow · 1583167568"><img src="assets/sv/thumbs/1583167568.webp" alt="Textured paint · yellow" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2346151583" data-code="2346151583" title="Hot red with glitch-like streaks · 2346151583"><img src="assets/sv/thumbs/2346151583.webp" alt="Hot red with glitch-like streaks" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2152868649" data-code="2152868649" title="Fine line illustration · sky blue · 2152868649"><img src="assets/sv/thumbs/2152868649.webp" alt="Fine line illustration · sky blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1447989564" data-code="1447989564" title="Lights Down · 1447989564"><img src="assets/sv/thumbs/1447989564.webp" alt="Lights Down" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2678514802" data-code="2678514802" title="Dark hazy earth-toned brushwork · 2678514802"><img src="assets/sv/thumbs/2678514802.webp" alt="Dark hazy earth-toned brushwork" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=538848392" data-code="538848392" title="Warped blue halftone · 538848392"><img src="assets/sv/thumbs/538848392.webp" alt="Warped blue halftone" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3260367293" data-code="3260367293" title="Pale cool-white soft light · 3260367293"><img src="assets/sv/thumbs/3260367293.webp" alt="Pale cool-white soft light" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2543280062" data-code="2543280062" title="Smooth oil-paint look · sky blue · 2543280062"><img src="assets/sv/thumbs/2543280062.webp" alt="Smooth oil-paint look · sky blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1581685626" data-code="1581685626" title="Dotted texture with deep shadows · 1581685626"><img src="assets/sv/thumbs/1581685626.webp" alt="Dotted texture with deep shadows" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=304739006" data-code="304739006" title="Bold ink-like contours with stark contrast · 304739006"><img src="assets/sv/thumbs/304739006.webp" alt="Bold ink-like contours with stark contrast" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1793970800" data-code="1793970800" title="Electric blue-red grainy painterly · 1793970800"><img src="assets/sv/thumbs/1793970800.webp" alt="Electric blue-red grainy painterly" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=473032275" data-code="473032275" title="Soft airbrushed edges · bright orange · 473032275"><img src="assets/sv/thumbs/473032275.webp" alt="Soft airbrushed edges · bright orange" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1587393502" data-code="1587393502" title="Amber skies and impossible cities · 1587393502"><img src="assets/sv/thumbs/1587393502.webp" alt="Amber skies and impossible cities" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1446654423" data-code="1446654423" title="Blue-gray haze · 1446654423"><img src="assets/sv/thumbs/1446654423.webp" alt="Blue-gray haze" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=311216323" data-code="311216323" title="Thick swirling brushstrokes · blue · 311216323"><img src="assets/sv/thumbs/311216323.webp" alt="Thick swirling brushstrokes · blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=966935068" data-code="966935068" title="Glowing crimson fog, bright light · 966935068"><img src="assets/sv/thumbs/966935068.webp" alt="Glowing crimson fog, bright light" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1391979077" data-code="1391979077" title="Flat color · red · 1391979077"><img src="assets/sv/thumbs/1391979077.webp" alt="Flat color · red" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3150032335" data-code="3150032335" title="Suns drawn in hairline ink · 3150032335"><img src="assets/sv/thumbs/3150032335.webp" alt="Suns drawn in hairline ink" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2389419034" data-code="2389419034" title="Dense black-and-white linework · 2389419034"><img src="assets/sv/thumbs/2389419034.webp" alt="Dense black-and-white linework" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=988621645" data-code="988621645" title="Soft graphite-like shading on white · 988621645"><img src="assets/sv/thumbs/988621645.webp" alt="Soft graphite-like shading on white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2155581757" data-code="2155581757" title="Ink linework · cream · 2155581757"><img src="assets/sv/thumbs/2155581757.webp" alt="Ink linework · cream" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3538869229" data-code="3538869229" title="Pastel risograph print with metallic ornament · 3538869229"><img src="assets/sv/thumbs/3538869229.webp" alt="Pastel risograph print with metallic ornament" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4069301648" data-code="4069301648" title="Monochrome charcoal sketch · 4069301648"><img src="assets/sv/thumbs/4069301648.webp" alt="Monochrome charcoal sketch" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3304477158" data-code="3304477158" title="Deep indigo with glowing orange · 3304477158"><img src="assets/sv/thumbs/3304477158.webp" alt="Deep indigo with glowing orange" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3133993926" data-code="3133993926" title="Painterly brushwork · gray-blue · 3133993926"><img src="assets/sv/thumbs/3133993926.webp" alt="Painterly brushwork · gray-blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3026204338" data-code="3026204338" title="Monochrome ink etching with aged paper grain · 3026204338"><img src="assets/sv/thumbs/3026204338.webp" alt="Monochrome ink etching with aged paper grain" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1371796209" data-code="1371796209" title="Smooth airbrush gradient · hot pink · 1371796209"><img src="assets/sv/thumbs/1371796209.webp" alt="Smooth airbrush gradient · hot pink" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3946582683" data-code="3946582683" title="Vivid red-orange on warm cream · 3946582683"><img src="assets/sv/thumbs/3946582683.webp" alt="Vivid red-orange on warm cream" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1111988766" data-code="1111988766" title="Midnight indigo luminous concept art on dark ground · 1111988766"><img src="assets/sv/thumbs/1111988766.webp" alt="Midnight indigo luminous concept art on dark ground" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3870596758" data-code="3870596758" title="Thin vector lines · black · 3870596758"><img src="assets/sv/thumbs/3870596758.webp" alt="Thin vector lines · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=593144469" data-code="593144469" title="Sparse black and white · 593144469"><img src="assets/sv/thumbs/593144469.webp" alt="Sparse black and white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=862575475" data-code="862575475" title="Dense black linework on ivory · 862575475"><img src="assets/sv/thumbs/862575475.webp" alt="Dense black linework on ivory" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=726515357" data-code="726515357" title="Ivory lines on black engravings · 726515357"><img src="assets/sv/thumbs/726515357.webp" alt="Ivory lines on black engravings" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=863979177" data-code="863979177" title="Flat color · bright orange · 863979177"><img src="assets/sv/thumbs/863979177.webp" alt="Flat color · bright orange" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3427304834" data-code="3427304834" title="Vermilion and charcoal distressed collage · 3427304834"><img src="assets/sv/thumbs/3427304834.webp" alt="Vermilion and charcoal distressed collage" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1308111367" data-code="1308111367" title="High-contrast monochrome chiaroscuro · 1308111367"><img src="assets/sv/thumbs/1308111367.webp" alt="High-contrast monochrome chiaroscuro" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1098469540" data-code="1098469540" title="Dark glitch-streaked red-cyan glow · 1098469540"><img src="assets/sv/thumbs/1098469540.webp" alt="Dark glitch-streaked red-cyan glow" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3676773745" data-code="3676773745" title="Bubblegum Chrome · 3676773745"><img src="assets/sv/thumbs/3676773745.webp" alt="Bubblegum Chrome" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=124704819" data-code="124704819" title="Fine engraving-like linework · black · 124704819"><img src="assets/sv/thumbs/124704819.webp" alt="Fine engraving-like linework · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2949251304" data-code="2949251304" title="Translucent membrane · dark slate · 2949251304"><img src="assets/sv/thumbs/2949251304.webp" alt="Translucent membrane · dark slate" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3664593332" data-code="3664593332" title="Oil-paint look · teal · 3664593332"><img src="assets/sv/thumbs/3664593332.webp" alt="Oil-paint look · teal" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=1537527104" data-code="1537527104" title="Nightmare Press · 1537527104"><img src="assets/sv/thumbs/1537527104.webp" alt="Nightmare Press" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2357737861" data-code="2357737861" title="Purple shadows and warm glow · 2357737861"><img src="assets/sv/thumbs/2357737861.webp" alt="Purple shadows and warm glow" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3586687356" data-code="3586687356" title="Pen and ink · black · 3586687356"><img src="assets/sv/thumbs/3586687356.webp" alt="Pen and ink · black" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4201970680" data-code="4201970680" title="Monochrome risograph print with brooding atmosphere · 4201970680"><img src="assets/sv/thumbs/4201970680.webp" alt="Monochrome risograph print with brooding atmosphere" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2046047512" data-code="2046047512" title="Dusty pink and dark distressed shapes · 2046047512"><img src="assets/sv/thumbs/2046047512.webp" alt="Dusty pink and dark distressed shapes" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3770053583" data-code="3770053583" title="Smooth soft gradient · blue · 3770053583"><img src="assets/sv/thumbs/3770053583.webp" alt="Smooth soft gradient · blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3781487689" data-code="3781487689" title="Scratched painted surface · dark gray · 3781487689"><img src="assets/sv/thumbs/3781487689.webp" alt="Scratched painted surface · dark gray" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=2869737071" data-code="2869737071" title="Single-color ink drawing · cobalt blue · 2869737071"><img src="assets/sv/thumbs/2869737071.webp" alt="Single-color ink drawing · cobalt blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4042993064" data-code="4042993064" title="Cobalt and deep navy planes · 4042993064"><img src="assets/sv/thumbs/4042993064.webp" alt="Cobalt and deep navy planes" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3803357047" data-code="3803357047" title="Sleek digital render · deep blue · 3803357047"><img src="assets/sv/thumbs/3803357047.webp" alt="Sleek digital render · deep blue" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=554222441" data-code="554222441" title="Pastel pink and blue linework · 554222441"><img src="assets/sv/thumbs/554222441.webp" alt="Pastel pink and blue linework" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3440396643" data-code="3440396643" title="Bright green, black, and white · 3440396643"><img src="assets/sv/thumbs/3440396643.webp" alt="Bright green, black, and white" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3969609493" data-code="3969609493" title="Soft pink glow against cobalt · 3969609493"><img src="assets/sv/thumbs/3969609493.webp" alt="Soft pink glow against cobalt" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3212198114" data-code="3212198114" title="Deep cobalt washes, coral accents · 3212198114"><img src="assets/sv/thumbs/3212198114.webp" alt="Deep cobalt washes, coral accents" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=4271431777" data-code="4271431777" title="Pale gray linework and soft shadows · 4271431777"><img src="assets/sv/thumbs/4271431777.webp" alt="Pale gray linework and soft shadows" width="200" height="200" decoding="async"></a>
+<a href="https://alexkorol.github.io/seedvault/v2/?card=3226070116" data-code="3226070116" title="Bold black brush silhouettes on white · 3226070116"><img src="assets/sv/thumbs/3226070116.webp" alt="Bold black brush silhouettes on white" width="200" height="200" decoding="async"></a>
+  </div>
+  <div class="id">
+    <h1>Alexei Korol</h1>
+    <p class="role">Applied AI Engineer, Seattle</p>
+    <p class="lead">I build LLM agents, automated eval pipelines, and shipped products that hold up outside a demo.</p>
+    <p class="links"><a href="mailto:alex.korol.ai@gmail.com">alex.korol.ai@gmail.com</a><a href="https://www.linkedin.com/in/alexei-korol/">LinkedIn</a><a href="https://github.com/alexkorol">GitHub</a><a href="https://x.com/GainsdalfGwei">X</a></p>
+  </div>
+</section>
+
+<section class="room sv" id="seed-vault">
+  <div class="shot"><a href="https://alexkorol.github.io/seedvault/v2/"><img src="assets/sv/sv-grid.webp" width="2000" height="870" alt="The Seed Vault catalog: a search field, aesthetic filters and the first row of styles, each shown as one large frame with three smaller ones, a title and its code."></a></div>
+  <div class="cols">
+    <div>
+      <h2>Seed Vault</h2>
+      <p>The wall in the first room is made of its covers, top-ranked first, and each one opens that style in the live catalog. Seed Vault is the style library: a public catalog of 1,394 Midjourney V9 style references, each rendered four times on the same wildcard prompt. You can search it, open a style, and blend two or three codes in a weighted mixer.</p>
+      <p>A fast classifier, Gemini Decision 2, reads the four frames of a style together and tags what carries over between them. Its score, plus a boost for the styles I pick out, sets the order.</p>
+      <p><a class="go" href="https://alexkorol.github.io/seedvault/v2/">Open Seed Vault</a><a class="go" href="https://github.com/alexkorol/seedvault">Source</a><a class="go" href="https://github.com/alexkorol/seedvault/commit/5c8e96337139eec2612cd0f978b1669aa03d01d1">Release commit</a></p>
+      <p class="meta">Version 2 launched on December 17, 2026 with 744 styles. The December 27 release took it from 1,305 to 1,394. For that release all 5,576 image files were checked before publishing, and afterwards the 359 changed files were read back from the live site and matched the commit byte for byte. Independent tool, not affiliated with Midjourney.</p>
+    </div>
+    <figure><a href="https://alexkorol.github.io/seedvault/v2/?card=3051290916"><img src="assets/sv/sv-viewer.webp" width="2000" height="1250" alt="One style open in Seed Vault: a large frame, three more frames to step through, the style code ready to copy, descriptive tags and four visually related styles."></a></figure>
+  </div>
+</section>
+
+<section class="room plot" id="plotter">
+  <div class="cols">
+    <div>
+      <h2>Plotter drawings</h2>
+      <p>Line drawings generated as pen paths for a plotter, here for A5 sheets and pens of 0.10 and 0.30 mm.</p>
+      <p>These are digital renders of the paths. None is a photograph of a plotted sheet.</p>
+      <p class="meta">On the fold plate, one day's rework took the white strips standing alone in the black from 3 to 0 and the median weight of the fold edge from 0.23 mm to 1.07 mm, measured on both renders.</p>
+    </div>
+    <figure>
+      <a href="assets/plot/fold-dec27.webp"><img src="assets/plot/fold-dec27.webp" width="1184" height="1680" alt="Fold plate: black and white stripes describing a folded surface, with clean, continuous fold edges."></a>
+      <figcaption>Fold plate, December 27. 0.10 mm pen.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/plot/plate-08-gathered-cloth.webp"><img src="assets/plot/plate-08-gathered-cloth.webp" class="proof" width="1128" height="1600" alt="Gathered cloth plate: vertical lines that bunch into dark folds."></a>
+      <figcaption>Gathered cloth. A5 proof with its 50 mm scale bar.</figcaption>
+    </figure>
+  </div>
+  <figure class="one">
+    <a href="assets/plot/one-stroke.svg"><img src="assets/plot/one-stroke.svg" width="1260" height="888" alt="A drawing made of one continuous line: concentric rounded contours whose bends raise the words ONE LINE in the middle of the sheet."></a>
+    <figcaption>One stroke. The pen goes down once and travels 17.2 m. A5, 0.30 mm pen.</figcaption>
+  </figure>
+  <div class="row">
+    <a href="assets/plot/plate-06-five-depths.webp"><img src="assets/plot/plate-06-five-depths.webp" class="proof" width="1128" height="1600" alt="Plotter plate: five depths."></a>
+    <a href="assets/plot/plate-07-folded-sheet.webp"><img src="assets/plot/plate-07-folded-sheet.webp" class="proof" width="1128" height="1600" alt="Plotter plate: folded sheet."></a>
+    <a href="assets/plot/plate-09-pinched-cloth.webp"><img src="assets/plot/plate-09-pinched-cloth.webp" class="proof" width="1128" height="1600" alt="Plotter plate: pinched cloth."></a>
+    <a href="assets/plot/plate-10-rolls.webp"><img src="assets/plot/plate-10-rolls.webp" class="proof" width="1128" height="1600" alt="Plotter plate: rolls."></a>
+    <a href="assets/plot/plate-11-word-on-folded-sheet.webp"><img src="assets/plot/plate-11-word-on-folded-sheet.webp" class="proof" width="1128" height="1600" alt="Plotter plate: a word on a folded sheet."></a>
+  </div>
+  <p class="cap">Five more A5 proofs: five depths, folded sheet, pinched cloth, rolls, a word on a folded sheet.</p>
+</section>
+
+<section class="room lime" id="roomeefy">
+  <div class="cols">
+    <div>
+      <h2>Roomeefy</h2>
+      <p>A roommate-matching and shared-flat app for students in Poznań, live on the Apple App Store since December 17, 2026.</p>
+      <p>It is a cofounder's venture and I am the technical cofounder: I did the engineering and the releases.</p>
+      <p><a class="go" href="https://apps.apple.com/app/roomeefy/id6809634391">App Store</a><a class="go" href="https://app.roomeefy.pl">Web app</a></p>
+      <p class="meta">React with Capacitor for iOS and a PWA on the web. Supabase for auth, Postgres with row-level security and Realtime chat. After CI passes on main, a deploy workflow applies the migrations and ships to Vercel and TestFlight.</p>
+    </div>
+    <div class="screens">
+      <a href="assets/room/room-01-discovery.webp"><img src="assets/room/room-01-discovery.webp" width="660" height="1434" alt="Roomeefy discovery screen: an illustrated profile card for Maja, 21, with pass and like buttons."></a>
+      <a href="assets/room/room-02-match.webp"><img src="assets/room/room-02-match.webp" width="660" height="1434" alt="Roomeefy match screen in lime green with the words It's a match."></a>
+      <a href="assets/room/room-03-quiz.webp"><img src="assets/room/room-03-quiz.webp" width="660" height="1434" alt="Roomeefy lifestyle quiz: Like hanging out with roommates? with a slider set to Yes."></a>
+      <a href="assets/room/room-06-home.webp"><img src="assets/room/room-06-home.webp" width="660" height="1434" alt="Roomeefy flat home screen with entries for Budget, Shopping, Notes and Schedule."></a>
+    </div>
+  </div>
+</section>
+
+<section class="room game" id="arpg">
+  <div class="cols">
+    <div>
+      <h2>Bronze Age ARPG</h2>
+      <p>An action RPG in development, built in Unity 6 with coding agents that I direct.</p>
+      <p>A script plays it from a fresh character, takes a quest from the Chief, forges a pair of hide sandals and reloads the save, and a build only counts when all twenty checks pass. On December 26, 2026 it passed 20 of 20 and saved these twelve captures.</p>
+      <p class="meta">In-development captures. The city-state, the dungeon and the four biomes were staged by the script. The simulation core is plain C# that compiles without the engine and also runs as an authoritative server for parties of up to six. No public build.</p>
+    </div>
+    <figure>
+      <img id="big" src="assets/arpg/arpg-02-road-combat.webp" width="1440" height="900" alt="In-development capture from the scripted campaign run.">
+      <div class="film" id="film">
+        <a href="assets/arpg/arpg-01-settlement-tier0.webp" data-c="Home at tier 0, with the Chief's quest panel open."><img src="assets/arpg/arpg-01-settlement-tier0.webp" width="1440" height="900" alt="Home at tier 0"></a>
+        <a href="assets/arpg/arpg-02-road-combat.webp" class="on" data-c="The first quest, in combat on the pasture. Reached by play."><img src="assets/arpg/arpg-02-road-combat.webp" width="1440" height="900" alt="Combat on the pasture"></a>
+        <a href="assets/arpg/arpg-03-settlement-tier1.webp" data-c="Home after the first turn-in. On screen: forge complete, settlement upgraded to Safe Settlement."><img src="assets/arpg/arpg-03-settlement-tier1.webp" width="1440" height="900" alt="Home at tier 1"></a>
+        <a href="assets/arpg/arpg-03b-forge.webp" data-c="The Forge Master panel beside the inventory."><img src="assets/arpg/arpg-03b-forge.webp" width="1440" height="900" alt="Forge Master panel"></a>
+        <a href="assets/arpg/arpg-03c-caves-combat.webp" data-c="The second quest, in the rock-cut caves. Reached by play."><img src="assets/arpg/arpg-03c-caves-combat.webp" width="1440" height="900" alt="Rock-cut caves"></a>
+        <a href="assets/arpg/arpg-03d-turn-in.webp" data-c="The Chief's panel at the second turn-in."><img src="assets/arpg/arpg-03d-turn-in.webp" width="1440" height="900" alt="Second turn-in"></a>
+        <a href="assets/arpg/arpg-04-city-state.webp" data-c="Home at tier 3, City State. Staged by the script."><img src="assets/arpg/arpg-04-city-state.webp" width="1440" height="900" alt="Home at tier 3"></a>
+        <a href="assets/arpg/arpg-05-dungeon.webp" data-c="Dungeon depth 1. Staged by the script."><img src="assets/arpg/arpg-05-dungeon.webp" width="1440" height="900" alt="Dungeon depth 1"></a>
+        <a href="assets/arpg/arpg-06-pale-woodland.webp" data-c="Pale woodland, one of the four biomes. Staged by the script."><img src="assets/arpg/arpg-06-pale-woodland.webp" width="1440" height="900" alt="Pale woodland"></a>
+        <a href="assets/arpg/arpg-07-limestone-caverns.webp" data-c="Limestone caverns. Staged by the script."><img src="assets/arpg/arpg-07-limestone-caverns.webp" width="1440" height="900" alt="Limestone caverns"></a>
+        <a href="assets/arpg/arpg-08-volcanic-basin.webp" data-c="Volcanic basin. Staged by the script."><img src="assets/arpg/arpg-08-volcanic-basin.webp" width="1440" height="900" alt="Volcanic basin"></a>
+        <a href="assets/arpg/arpg-09-charred-forest.webp" data-c="Charred forest. Staged by the script."><img src="assets/arpg/arpg-09-charred-forest.webp" width="1440" height="900" alt="Charred forest"></a>
+      </div>
+      <figcaption class="cap" id="bigcap">The first quest, in combat on the pasture. Reached by play.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="room auto" id="automation">
+  <h2>A task is finished when there is a receipt for it.</h2>
+  <div class="cols">
+    <div>
+      <p>My paid work is workflow automation for a commercial client, built so that a person reviews and approves the steps that matter.</p>
+      <p>A receipt holds:</p>
+      <ul>
+        <li>the commit</li>
+        <li>the test output, as passed out of total</li>
+        <li>a run through the entry point a person would use</li>
+        <li>for visual work, a person looking at the pixels</li>
+      </ul>
+      <p>On my own projects several coding agents work in parallel on one Mac. A few plain Python scripts with no model calls in them watch deadlines, free disk space, worker processes and drifted branches, and move work between an inbox, a ready queue and a review queue that I read. It runs on a single machine and does not see work done in cloud sessions.</p>
+      <p class="meta">A smaller example: on the final assignment of the Hugging Face Agents course my agent went from 15 to 18 correct out of 20 on the same tasks, after I added run traces, a fallback for failed tool calls, answer normalization and stopping rules. <a href="https://huggingface.co/spaces/AKorol1221/Final_Assignment_Template">The course agent</a></p>
+    </div>
+    <div>
+      <ol class="passes" aria-label="The 20 assertions of the game's scripted campaign check, December 26, 2026">
+<li><span>01</span>Runs on a temporary save, apart from any real one<b>pass</b></li>
+<li><span>02</span>New character starts at level 1 in a tier 0 settlement<b>pass</b></li>
+<li><span>03</span>Chief, Vendor, Forge Master and Stash keeper are in place, each with their own dialogue<b>pass</b></li>
+<li><span>04</span>First quest accepted from the Chief<b>pass</b></li>
+<li><span>05</span>Travelled to the first combat area<b>pass</b></li>
+<li><span>06</span>A coin dropped from a kill and was picked up without a click<b>pass</b></li>
+<li><span>07</span>Ten enemies killed, quest ready to turn in<b>pass</b></li>
+<li><span>08</span>First quest turned in for 45 gold and 18 materials<b>pass</b></li>
+<li><span>09</span>Bought a Small Clay Life Flask from the Vendor<b>pass</b></li>
+<li><span>10</span>Forged a pair of Hide Sandals<b>pass</b></li>
+<li><span>11</span>Settlement upgraded to tier 1, Safe Settlement<b>pass</b></li>
+<li><span>12</span>Saved and reloaded: the quest and the upgrade were still there<b>pass</b></li>
+<li><span>13</span>Second quest accepted from the Chief<b>pass</b></li>
+<li><span>14</span>Travelled to the caves, elite present, objective on the HUD<b>pass</b></li>
+<li><span>15</span>Elite defeated with the character alive: 54 kills, level 4<b>pass</b></li>
+<li><span>16</span>Second quest turned in for 65 gold, 81 materials and a trophy<b>pass</b></li>
+<li><span>17</span>Settlement upgraded to tier 2 with what was earned<b>pass</b></li>
+<li><span>18</span>Settlement at tier 3, City State<b>pass</b></li>
+<li><span>19</span>Dungeon with 59 live enemies and an elite<b>pass</b></li>
+<li><span>20</span>All four biomes rendered<b>pass</b></li>
+      </ol>
+      <p class="cap">One receipt in full: the game's scripted campaign check of December 26, 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="room contact" id="contact">
+  <p>If you're working on AI integrations, workflow automation, or agent evaluation, I'd like to hear what you're building.</p>
+  <a class="mail" href="mailto:alex.korol.ai@gmail.com">alex.korol.ai@gmail.com</a>
+  <p class="links"><a href="https://www.linkedin.com/in/alexei-korol/">LinkedIn</a><a href="https://github.com/alexkorol">GitHub</a><a href="https://x.com/GainsdalfGwei">X</a></p>
+  <p class="foot">Alexei Korol, Applied AI Engineer, Seattle, Washington.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var rooms = $$('.room'), links = $$('.plan a');
+  function current() {
+    var y = scrollY + innerHeight * 0.4, idx = 0;
+    rooms.forEach(function (r, i) { if (r.offsetTop <= y) idx = i; });
+    return idx;
+  }
+  function mark() { var c = current(); links.forEach(function (a, i) { a.setAttribute('aria-current', i === c); }); }
+  addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var c = current(), go = -1;
+    if (e.key === 'ArrowRight') go = Math.min(rooms.length - 1, c + 1);
+    else if (e.key === 'ArrowLeft') go = Math.max(0, c - 1);
+    if (go >= 0) { e.preventDefault(); rooms[go].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  });
+  var big = document.getElementById('big'), cap = document.getElementById('bigcap'), film = $$('#film a');
+  film.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey) return; e.preventDefault();
+      big.src = a.getAttribute('href'); cap.textContent = a.dataset.c;
+      film.forEach(function (x) { x.classList.toggle('on', x === a); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
