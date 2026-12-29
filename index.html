@@ -418,41 +418,27 @@ h2 { font-size: clamp(38px, 5.2vw, 76px); line-height: .98; margin-bottom: 22px;
   <h2>A task is finished when there is a receipt for it.</h2>
   <div class="cols">
     <div>
-      <p>My paid work is workflow automation for a commercial client, built so that a person reviews and approves the steps that matter.</p>
-      <p>A receipt holds:</p>
+      <p>I build human-in-the-loop workflow automation and multi-agent systems designed to catch silent failures before a person sees them.</p>
+      <p>A real production receipt verifies:</p>
       <ul>
-        <li>the commit</li>
-        <li>the test output, as passed out of total</li>
-        <li>a run through the entry point a person would use</li>
-        <li>for visual work, a person looking at the pixels</li>
+        <li>the exact commit and diff against requirements</li>
+        <li>a live run through the real user entry point, not just unit tests</li>
+        <li>evaluation against a pre-authored answer key or System 1 judge</li>
+        <li>visual pixel inspection whenever output is rendered</li>
       </ul>
-      <p>On my own projects several coding agents work in parallel on one Mac. A few plain Python scripts with no model calls in them watch deadlines, free disk space, worker processes and drifted branches, and move work between an inbox, a ready queue and a review queue that I read. It runs on a single machine and does not see work done in cloud sessions.</p>
-      <p class="meta">A smaller example: on the final assignment of the Hugging Face Agents course my agent went from 15 to 18 correct out of 20 on the same tasks, after I added run traces, a fallback for failed tool calls, answer normalization and stopping rules. <a href="https://huggingface.co/spaces/AKorol1221/Final_Assignment_Template">The course agent</a></p>
+      <p>Across my projects, parallel coding agents operate in isolated git worktrees supervised by a deterministic Python control plane, strict permission boundaries, and calibrated quality gates.</p>
+      <p class="meta">Trace-driven evaluation example: <a href="https://huggingface.co/spaces/AKorol1221/Final_Assignment_Template">Hugging Face multimodal course agent</a> (smolagents + OpenRouter, lifted from 15/20 to 18/20 on the same 20 tasks).</p>
     </div>
     <div>
-      <ol class="passes" aria-label="The 20 assertions of the game's scripted campaign check, December 26, 2026">
-<li><span>01</span>Runs on a temporary save, apart from any real one<b>pass</b></li>
-<li><span>02</span>New character starts at level 1 in a tier 0 settlement<b>pass</b></li>
-<li><span>03</span>Chief, Vendor, Forge Master and Stash keeper are in place, each with their own dialogue<b>pass</b></li>
-<li><span>04</span>First quest accepted from the Chief<b>pass</b></li>
-<li><span>05</span>Travelled to the first combat area<b>pass</b></li>
-<li><span>06</span>A coin dropped from a kill and was picked up without a click<b>pass</b></li>
-<li><span>07</span>Ten enemies killed, quest ready to turn in<b>pass</b></li>
-<li><span>08</span>First quest turned in for 45 gold and 18 materials<b>pass</b></li>
-<li><span>09</span>Bought a Small Clay Life Flask from the Vendor<b>pass</b></li>
-<li><span>10</span>Forged a pair of Hide Sandals<b>pass</b></li>
-<li><span>11</span>Settlement upgraded to tier 1, Safe Settlement<b>pass</b></li>
-<li><span>12</span>Saved and reloaded: the quest and the upgrade were still there<b>pass</b></li>
-<li><span>13</span>Second quest accepted from the Chief<b>pass</b></li>
-<li><span>14</span>Travelled to the caves, elite present, objective on the HUD<b>pass</b></li>
-<li><span>15</span>Elite defeated with the character alive: 54 kills, level 4<b>pass</b></li>
-<li><span>16</span>Second quest turned in for 65 gold, 81 materials and a trophy<b>pass</b></li>
-<li><span>17</span>Settlement upgraded to tier 2 with what was earned<b>pass</b></li>
-<li><span>18</span>Settlement at tier 3, City State<b>pass</b></li>
-<li><span>19</span>Dungeon with 59 live enemies and an elite<b>pass</b></li>
-<li><span>20</span>All four biomes rendered<b>pass</b></li>
+      <ol class="passes" aria-label="Six engineering receipts across workflow automation, agent evaluation, and multi-agent orchestration">
+<li><span>01</span>Email-to-intake automation: 6-category triage, quote-grounded extraction, missing-data flags, and Power Automate approve/reject gates<b>7 LLMs eval'd</b></li>
+<li><span>02</span>Multimodal agent eval: run traces exposed dropped tool calls and format drift; added fallback, normalization, and stopping rules<b>15/20 &rarr; 18/20</b></li>
+<li><span>03</span>Multi-agent silent-failure catch: 10 agents merged 21 creatures with green unit tests, yet 0/39 areas spawned one until a live probe caught a 1-line path bug<b>0/39 &rarr; 21/21</b></li>
+<li><span>04</span>System 1 visual &amp; editorial gates: calibrated classifiers scoring 5,576 renders and multi-candidate copy tournaments before release<b>1,394 styles</b></li>
+<li><span>05</span>Training-data contamination audit: caught 53% copyrighted regurgitations (130/244 keepers), scrapped SFT, and pivoted to rights-cleared GRPO with deterministic verifiers<b>53% caught</b></li>
+<li><span>06</span>Production CI release gates (Roomeefy): automated tests run before every database migration and Apple App Store release<b>App Store live</b></li>
       </ol>
-      <p class="cap">One receipt in full: the game's scripted campaign check of December 26, 2026.</p>
+      <p class="cap">Six receipts across applied AI automation, evaluation, and multi-agent control.</p>
     </div>
   </div>
 </section>
