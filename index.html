@@ -414,22 +414,22 @@ h2 { font-size: clamp(38px, 5.2vw, 76px); line-height: .98; margin-bottom: 22px;
 </section>
 
 <section class="room auto" id="automation">
-  <h2>A task is finished when there is a receipt for it.</h2>
+  <h2>AI workflow automation and agent evaluation</h2>
   <div class="cols">
     <div>
-      <p>I build human-in-the-loop workflow automation and multi-agent systems designed to catch silent failures before a person sees them.</p>
-      <p>A real production receipt verifies:</p>
+      <p>I build human-in-the-loop AI workflows and multi-agent pipelines, focusing on catching silent failures before anything ships.</p>
+      <p>Before I trust an agent run or a model change, I check four things:</p>
       <ul>
-        <li>the exact commit and diff against requirements</li>
-        <li>a live run through the real user entry point, not just unit tests</li>
-        <li>evaluation against a pre-authored answer key or System 1 judge</li>
-        <li>visual pixel inspection whenever output is rendered</li>
+        <li>the actual diff against what I asked for</li>
+        <li>a live run through the real app or entry point</li>
+        <li>scores against a pre-written answer key or calibrated judge</li>
+        <li>the rendered output by eye whenever it's visual</li>
       </ul>
-      <p>Across my projects, parallel coding agents operate in isolated git worktrees supervised by a deterministic Python control plane, strict permission boundaries, and calibrated quality gates.</p>
+      <p>For my own builds, parallel coding agents work in isolated git worktrees behind a Python control plane with permission boundaries and automated quality checks.</p>
       <p class="meta">Trace-driven evaluation example: <a href="https://huggingface.co/spaces/AKorol1221/Final_Assignment_Template">Hugging Face multimodal course agent</a> (smolagents + OpenRouter, lifted from 15/20 to 18/20 on the same 20 tasks).</p>
     </div>
     <div>
-      <ol class="passes" aria-label="Six engineering receipts across workflow automation, agent evaluation, and multi-agent orchestration">
+      <ol class="passes" aria-label="Six recent runs across workflow automation, agent evaluation, and multi-agent orchestration">
 <li><span>01</span>Email-to-intake automation: 6-category triage, quote-grounded extraction, missing-data flags, and Power Automate approve/reject gates<b>7 LLMs eval'd</b></li>
 <li><span>02</span>Multimodal agent eval: run traces exposed dropped tool calls and format drift; added fallback, normalization, and stopping rules<b>15/20 &rarr; 18/20</b></li>
 <li><span>03</span>Multi-agent silent-failure catch: 10 agents merged 21 creatures with green unit tests, yet 0/39 areas spawned one until a live probe caught a 1-line path bug<b>0/39 &rarr; 21/21</b></li>
@@ -437,7 +437,7 @@ h2 { font-size: clamp(38px, 5.2vw, 76px); line-height: .98; margin-bottom: 22px;
 <li><span>05</span>Training-data contamination audit: caught 53% copyrighted regurgitations (130/244 keepers), scrapped SFT, and pivoted to rights-cleared GRPO with deterministic verifiers<b>53% caught</b></li>
 <li><span>06</span>Production CI release gates (Roomeefy): automated tests run before every database migration and Apple App Store release<b>App Store live</b></li>
       </ol>
-      <p class="cap">Six receipts across applied AI automation, evaluation, and multi-agent control.</p>
+      <p class="cap">Six recent runs across applied AI automation, evaluation, and multi-agent control.</p>
     </div>
   </div>
   <div style="margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(15,23,42,0.14);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
