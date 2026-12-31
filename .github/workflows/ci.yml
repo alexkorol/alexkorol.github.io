@@ -47,7 +47,8 @@ jobs:
           path: dist
 
   deploy-pages:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Live site is served from the gh-pages branch (Rooms portfolio). Never auto-deploy this legacy Vite build over it.
+    if: false
     needs: verify
     runs-on: ubuntu-latest
     environment:
